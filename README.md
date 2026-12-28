@@ -1,38 +1,62 @@
-# QuestLearn — Gamified Education & Community Frontend
+# QuestLearn
 
-A vibrant, BYJU'S-inspired interactive frontend product where learners **study with visual labs, play real Phaser 3 2D educational games, compete in live tournaments, earn XP/coins/badges, and connect in a community hub**.
+A gaming and education web app: topic quizzes, visual lessons, Phaser games, XP and rewards.
 
-## Tech Stack
-- **React 18** + **TypeScript** + **Vite 6**
-- **Tailwind CSS** + custom **shadcn/ui-style** component primitives (`src/components/ui/`)
-- **React Router v7** (`HashRouter` — ready for GitHub Pages deployment)
-- **Zustand** (`persist` middleware backed by `localStorage`)
-- **TanStack Query** (`src/services/api.ts` simulated async layer ready to swap for Express/Prisma/MySQL)
-- **Phaser 3** embedded 2D HTML5 game engine (`src/game/`)
-- **Recharts** analytics charts & **Lucide React** icons
+## Features
+- Email and password accounts (passwords stored as salted scrypt hashes)
+- Progress saved per account in PostgreSQL
+- Practice quizzes in 8 topics with explanations, keyboard answers (1–3) and best scores
+- Visual lessons and three Phaser games: Math Blaster, Memory Lab and Quest Jump
+- Leaderboard of real accounts on the Practice page
 
-## Real Playable Phaser 3 Games
-1. **Math Blaster Galaxy** (`/games/math-blaster`) — Space shooter math arena with escalating waves, laser targeting, particle bursts, and combo multipliers.
-2. **Memory Match Lab** (`/games/memory-lab`) — Flip-match STEM concept laboratory with animated card flips and efficiency bonuses.
-3. **Quest Jump Runner** (`/games/quest-jump`) — Side-scrolling sky-island platformer with jump & double-jump physics, golden stars, gems, and hazards.
+## Stack
+React 18, TypeScript, Vite, Tailwind CSS, Zustand, React Router, Phaser 3, Express 5, Prisma 7, PostgreSQL, Better Auth.
 
-## Pages & Flows
-- `/` — Landing Hero with grade selector & live interactive mini-quiz
-- `/dashboard` — Personalized XP/streak goal hub, weekly Recharts graph, daily quests, quick play
-- `/learn` & `/learn/:courseId` — Visual courses with live interactive labs (Parabola slider, Bohr Atom, Binary Search Stepper, Ohm's Law Circuit Bulb, Trig Unit Triangle) + inline quizzes
-- `/games` & `/games/:gameId` — Phaser 3 Arcade & Play Arena with live React HUD + reward modal
-- `/compete` — Animated Top-3 podium, leaderboard, and live simulated head-to-head quiz duels
-- `/community` — Post achievements, study tips, Q&A, upvote, comment threads, and study squads
-- `/rewards` — Coin Shop (avatar frames, streak freezes, titles) & Trophy Badge room
-- `/profile` — Editable learner profile, avatar picker, and subject mastery breakdown
+## Project structure
+| Path | Contents |
+|---|---|
+| `src/pages` | Screens |
+| `src/game` | Phaser scenes |
+| `src/store` | App state |
+| `src/data` | Lesson and quiz content |
+| `src/AuthGate.tsx` | Login and progress sync |
+| `server/src/index.ts` | API |
+| `server/prisma/schema.prisma` | Database tables |
 
-## Run Locally
-```bash
-npm install
-npm run dev
-```
+## Run locally
+Needs Node.js 22 or newer and a running PostgreSQL server.
 
-## Build for Production
-```bash
-npm run build
-```
+1. `npm install`
+2. `cd server`, then `npm install`
+3. Copy `.env.example` to `.env` and fill it in
+4. `npm run db`, then `npx prisma generate`
+5. `npm run dev`
+6. In a second terminal, from the project root: `npm run dev`
+7. Open http://localhost:5173
+
+### Environment variables (`server/.env`)
+| Name | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string (URL-encode symbols in the password) |
+| `BETTER_AUTH_SECRET` | Long random string; never commit it |
+| `BETTER_AUTH_URL` | `http://localhost:5173` for local use |
+
+## API
+| Route | Purpose |
+|---|---|
+| `/api/auth/*` | Sign up, sign in, sign out |
+| `GET`, `PUT /api/progress` | Load and save progress (signed in) |
+| `GET /api/leaderboard` | Top 10 by XP (signed in) |
+
+## Deploy on Render
+Push to GitHub, then choose **New → Blueprint** in Render. `render.yaml` creates the web service and database. Free services sleep when idle and free databases expire after 30 days.
+
+## Add a quiz topic
+Add an entry to `src/data/topics.ts`: each question is `[question, correct, wrong, wrong, explanation]`.
+
+## Troubleshooting
+- `ECONNREFUSED` in Vite: the backend is not running.
+- `P1000`: wrong database password. `P1001`: PostgreSQL is not running.
+
+## Limitations
+XP is calculated in the browser, so it can be tampered with. Community posts, duels and the Compete leaderboard are demo data.

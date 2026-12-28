@@ -20,8 +20,24 @@ function Quiz({ topic, exit }: { topic: Topic; exit: () => void }) {
     const key = `practice-${topic.id}`;
     const gained = Math.max(0, correct - (s.gameHighScores[key] ?? 0)); // XP only for beating your best
     s.recordGameResult(key, correct, gained * 20, gained * 5);
+    if (correct === questions.length) s.fireConfetti();
     setDone(true);
   }
+
+  function pick(o: string) {
+    if (picked || done) return;
+    setPicked(o);
+    if (o === q.answer) setCorrect((n) => n + 1);
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const o = q.options[Number(e.key) - 1];
+      if (o) pick(o);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   return (
     <div className="mx-auto max-w-xl rounded-2xl bg-white p-6 text-slate-900 shadow-lg">
@@ -29,10 +45,11 @@ function Quiz({ topic, exit }: { topic: Topic; exit: () => void }) {
       {done ? <p className="py-8 text-center text-2xl font-bold">You scored {correct}/{questions.length}</p> : (
         <>
           <p className="mt-3 text-sm text-slate-500">{topic.title}: question {i + 1} of {questions.length}</p>
+          <div className="mt-2 h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-indigo-600 transition-all duration-500" style={{ width: `${((i + (picked ? 1 : 0)) / questions.length) * 100}%` }} /></div>
           <h2 className="my-3 text-xl font-bold">{q.text}</h2>
           {q.options.map((o) => (
-            <button key={o} disabled={!!picked} onClick={() => { setPicked(o); if (o === q.answer) setCorrect((n) => n + 1); }}
-              className={`mb-2 flex w-full justify-between rounded-xl border p-3 text-left ${picked && o === q.answer ? 'border-emerald-500 bg-emerald-50' : picked === o ? 'border-rose-500 bg-rose-50' : 'border-slate-200'}`}>
+            <button key={o} disabled={!!picked} onClick={() => pick(o)}
+              className={`transition hover:translate-x-1 mb-2 flex w-full justify-between rounded-xl border p-3 text-left ${picked && o === q.answer ? 'border-emerald-500 bg-emerald-50' : picked === o ? 'border-rose-500 bg-rose-50' : 'border-slate-200'}`}>
               {o}
               {picked && o === q.answer && <CheckCircle2 className="text-emerald-600" />}
               {picked === o && o !== q.answer && <XCircle className="text-rose-600" />}
@@ -73,6 +90,7 @@ export function PracticePage() {
       </div>
       <section className="rounded-2xl bg-white p-5 text-slate-900 shadow">
         <h2 className="flex items-center gap-2 font-bold"><Medal className="text-amber-500" /> Live leaderboard</h2>
+        {!leaders.length && <p className="py-2 text-slate-500">Finish a quiz to get on the board.</p>}
         {leaders.map((l, n) => <p key={n} className="flex justify-between border-b py-2"><span>{n + 1}. {l.name}</span><span>{l.xp} XP</span></p>)}
       </section>
     </div>

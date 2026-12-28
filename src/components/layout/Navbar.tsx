@@ -53,7 +53,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-brand-100/80 glass-panel">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex min-h-16 flex-wrap py-2 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 via-brand-500 to-fuchsia-600 text-white shadow-glow transition-transform group-hover:scale-105 group-hover:-rotate-3">
@@ -70,13 +70,14 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex order-last w-full justify-center items-center gap-1">
             {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
               const isActive = location.pathname.startsWith(to);
               return (
                 <NavLink
                   key={to}
                   to={to}
+                  title={label}
                   className={cn(
                     'flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-150',
                     isActive
@@ -207,6 +208,7 @@ export function Navbar() {
             { to: '/dashboard', label: 'Dash', icon: LayoutDashboard },
             { to: '/learn', label: 'Learn', icon: BookOpen },
             { to: '/practice', label: 'Practice', icon: Brain },
+            { to: '/practice', label: 'Quiz', icon: Brain },
             { to: '/games', label: 'Play', icon: Gamepad2 },
             { to: '/compete', label: 'Rank', icon: Trophy },
             { to: '/community', label: 'Squad', icon: Users },
