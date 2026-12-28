@@ -23,6 +23,7 @@ type CategoryFilter = 'All' | CommunityPost['category'];
 
 export function CommunityPage() {
   const posts = useAppStore((s) => s.posts);
+  const profile = useAppStore((s) => s.profile);
   const addPost = useAppStore((s) => s.addPost);
   const toggleLike = useAppStore((s) => s.toggleLikePost);
   const toggleBookmark = useAppStore((s) => s.toggleBookmarkPost);
@@ -113,7 +114,7 @@ export function CommunityPage() {
               'rounded-full px-4 py-1.5 text-xs font-bold border transition-all',
               category === cat
                 ? 'bg-brand-600 border-brand-600 text-white shadow-sm'
-                : 'bg-white border-brand-200 text-slate-700 hover:bg-brand-50'
+                : 'bg-white border-brand-200 text-slate-700 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-[#17102E] dark:text-slate-200 dark:hover:bg-[#20173D]'
             )}
           >
             {cat}
@@ -135,16 +136,23 @@ export function CommunityPage() {
                     ? 'emerald'
                     : 'default';
 
+            const postImg =
+              post.authorAvatarImage || (post.author === profile.name ? profile.avatarImage : undefined);
+
             return (
               <Card key={post.id} className="p-5 sm:p-6 space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-2xl">
-                      {post.authorAvatar}
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-100 text-2xl dark:bg-brand-500/20">
+                      {postImg ? (
+                        <img src={postImg} alt={post.author} className="h-full w-full object-cover" />
+                      ) : (
+                        post.authorAvatar
+                      )}
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-sm font-extrabold text-brand-900">
+                        <span className="font-display text-sm font-extrabold text-brand-900 dark:text-brand-50">
                           {post.author}
                         </span>
                         <Badge variant="outline" className="text-[10px] py-0 px-2">
@@ -160,10 +168,10 @@ export function CommunityPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-display text-lg font-extrabold text-brand-900 leading-snug">
+                  <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50 leading-snug">
                     {post.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">{post.content}</p>
+                  <p className="mt-1.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{post.content}</p>
                 </div>
 
                 {post.achievementCard && (
@@ -197,7 +205,7 @@ export function CommunityPage() {
                     {post.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-lg bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-600"
+                        className="rounded-lg bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-300"
                       >
                         #{t}
                       </span>
@@ -206,15 +214,15 @@ export function CommunityPage() {
                 )}
 
                 {/* Actions */}
-                <div className="flex items-center justify-between border-t border-brand-100 pt-3">
+                <div className="flex items-center justify-between border-t border-brand-100 dark:border-brand-500/20 pt-3">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => toggleLike(post.id)}
                       className={cn(
                         'flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all',
                         post.likedByMe
-                          ? 'bg-rose-50 text-rose-600'
-                          : 'text-slate-600 hover:bg-brand-50'
+                          ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300'
+                          : 'text-slate-600 hover:bg-brand-50 dark:text-slate-300 dark:hover:bg-brand-500/15'
                       )}
                     >
                       <Heart className={cn('h-4 w-4', post.likedByMe && 'fill-rose-500')} />
@@ -224,7 +232,7 @@ export function CommunityPage() {
                       onClick={() =>
                         setExpandedComments((prev) => ({ ...prev, [post.id]: !prev[post.id] }))
                       }
-                      className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-brand-50"
+                      className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-brand-50 dark:text-slate-300 dark:hover:bg-brand-500/15"
                     >
                       <MessageCircle className="h-4 w-4" />
                       {post.comments.length}
@@ -234,31 +242,43 @@ export function CommunityPage() {
                     onClick={() => toggleBookmark(post.id)}
                     className={cn(
                       'rounded-xl p-2 transition-colors',
-                      post.bookmarked ? 'text-brand-600 bg-brand-50' : 'text-slate-400 hover:bg-brand-50'
+                      post.bookmarked ? 'text-brand-600 bg-brand-50 dark:text-brand-300 dark:bg-brand-500/20' : 'text-slate-400 hover:bg-brand-50 dark:hover:bg-brand-500/15'
                     )}
                     aria-label="Save post"
                   >
-                    <Bookmark className={cn('h-4 w-4', post.bookmarked && 'fill-brand-600')} />
+                    <Bookmark className={cn('h-4 w-4', post.bookmarked && 'fill-brand-600 dark:fill-brand-300')} />
                   </button>
                 </div>
 
                 {/* Comments Thread */}
                 {commentsOpen && (
-                  <div className="space-y-3 rounded-2xl bg-brand-50/50 p-3.5 border border-brand-100">
-                    {post.comments.map((c) => (
-                      <div key={c.id} className="flex items-start gap-2.5">
-                        <span className="text-lg leading-none mt-0.5">{c.avatar}</span>
-                        <div className="flex-1 rounded-xl bg-white px-3 py-2 border border-brand-100/80">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-brand-900">{c.author}</span>
-                            <span className="text-[10px] text-muted-foreground">
-                              {formatRelativeTime(c.createdAt)}
-                            </span>
+                  <div className="space-y-3 rounded-2xl bg-brand-50/50 p-3.5 border border-brand-100 dark:border-brand-500/20 dark:bg-[#20173D]/60">
+                    {post.comments.map((c) => {
+                      const cImg =
+                        c.avatarImage || (c.author === profile.name ? profile.avatarImage : undefined);
+                      return (
+                        <div key={c.id} className="flex items-start gap-2.5">
+                          {cImg ? (
+                            <img
+                              src={cImg}
+                              alt={c.author}
+                              className="h-7 w-7 shrink-0 rounded-full object-cover mt-0.5 ring-1 ring-brand-200 dark:ring-brand-500/30"
+                            />
+                          ) : (
+                            <span className="text-lg leading-none mt-0.5">{c.avatar}</span>
+                          )}
+                          <div className="flex-1 rounded-xl bg-white px-3 py-2 border border-brand-100/80 dark:border-brand-500/20 dark:bg-[#17102E]">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-brand-900 dark:text-brand-50">{c.author}</span>
+                              <span className="text-[10px] text-muted-foreground">
+                                {formatRelativeTime(c.createdAt)}
+                              </span>
+                            </div>
+                            <p className="text-xs text-slate-700 dark:text-slate-300 mt-0.5">{c.content}</p>
                           </div>
-                          <p className="text-xs text-slate-700 mt-0.5">{c.content}</p>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                     <div className="flex items-center gap-2 pt-1">
                       <Input
                         value={commentDrafts[post.id] || ''}
@@ -285,12 +305,12 @@ export function CommunityPage() {
         {/* Right Sidebar */}
         <div className="space-y-5">
           <Card className="p-5 space-y-3">
-            <h3 className="font-display text-base font-extrabold text-brand-900 flex items-center gap-2">
-              <TrendingUp className="h-4.5 w-4.5 text-brand-600" /> Trending Topics
+            <h3 className="font-display text-base font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
+              <TrendingUp className="h-4.5 w-4.5 text-brand-600 dark:text-brand-300" /> Trending Topics
             </h3>
             <div className="flex flex-wrap gap-2">
               {['#MathBlaster', '#VisualAlgebra', '#BinarySearch', '#BoardPrep', '#SpeedMath', '#Streak7'].map((tag) => (
-                <Badge key={tag} variant="default" className="cursor-pointer hover:bg-brand-200">
+                <Badge key={tag} variant="default" className="cursor-pointer hover:bg-brand-200 dark:hover:bg-brand-500/30">
                   {tag}
                 </Badge>
               ))}
@@ -298,7 +318,7 @@ export function CommunityPage() {
           </Card>
 
           <Card className="p-5 space-y-3.5">
-            <h3 className="font-display text-base font-extrabold text-brand-900 flex items-center gap-2">
+            <h3 className="font-display text-base font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
               <Sparkles className="h-4.5 w-4.5 text-amber-500" /> Study Squads
             </h3>
             <div className="space-y-3">
@@ -307,12 +327,12 @@ export function CommunityPage() {
                 return (
                   <div
                     key={sq.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-brand-100 bg-brand-50/40 p-3"
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-brand-100 bg-brand-50/40 p-3 dark:border-brand-500/20 dark:bg-[#20173D]/60"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="text-2xl">{sq.icon}</span>
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-brand-900 truncate">{sq.name}</p>
+                        <p className="text-xs font-bold text-brand-900 dark:text-brand-50 truncate">{sq.name}</p>
                         <p className="text-[10px] text-muted-foreground">
                           {sq.members} members • {sq.topic}
                         </p>
@@ -337,7 +357,7 @@ export function CommunityPage() {
       <Modal open={composerOpen} onClose={() => setComposerOpen(false)}>
         <form onSubmit={handlePublish} className="space-y-4">
           <div>
-            <h2 className="font-display text-2xl font-extrabold text-brand-900">
+            <h2 className="font-display text-2xl font-extrabold text-brand-900 dark:text-brand-50">
               Share with QuestLearn
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -356,7 +376,7 @@ export function CommunityPage() {
                     'rounded-full px-3 py-1 text-xs font-bold border transition-all',
                     postCat === c
                       ? 'bg-brand-600 border-brand-600 text-white'
-                      : 'border-brand-200 text-slate-600'
+                      : 'border-brand-200 text-slate-600 dark:border-brand-500/30 dark:text-slate-300'
                   )}
                 >
                   {c}
@@ -382,7 +402,7 @@ export function CommunityPage() {
             onChange={(e) => setTagsText(e.target.value)}
             placeholder="Tags separated by commas"
           />
-          <label className="flex items-center gap-2 text-xs font-semibold text-brand-800 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-semibold text-brand-800 dark:text-brand-200 cursor-pointer">
             <input
               type="checkbox"
               checked={attachScore}

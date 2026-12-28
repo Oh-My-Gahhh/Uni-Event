@@ -38,11 +38,11 @@ function QuadraticExplorer() {
     disc > 0.01 ? '2 Real Roots' : Math.abs(disc) <= 0.01 ? '1 Equal Root' : 'Complex Roots';
 
   return (
-    <div className="rounded-2xl border border-brand-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 p-4 sm:p-5">
+    <div className="rounded-2xl border border-brand-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 p-4 sm:p-5 dark:border-brand-500/25 dark:from-[#211740] dark:via-[#17102E] dark:to-[#28163A]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-brand-600" />
-          <span className="font-display text-sm font-bold text-brand-900">
+          <Sparkles className="h-4 w-4 text-brand-600 dark:text-brand-300" />
+          <span className="font-display text-sm font-bold text-brand-900 dark:text-brand-50">
             Live Parabola Lab
           </span>
         </div>
@@ -107,10 +107,10 @@ function QuadraticExplorer() {
             { label: 'b (Tilt)', val: b, min: -4, max: 4, step: 0.5, set: setB, color: 'accent-fuchsia-600' },
             { label: 'c (Height)', val: c, min: -4, max: 4, step: 0.5, set: setC, color: 'accent-amber-500' },
           ].map((ctrl) => (
-            <label key={ctrl.label} className="block text-xs font-semibold text-brand-900">
+            <label key={ctrl.label} className="block text-xs font-semibold text-brand-900 dark:text-brand-100">
               <div className="flex justify-between mb-1">
                 <span>{ctrl.label}</span>
-                <span className="font-mono text-brand-600">{ctrl.val.toFixed(1)}</span>
+                <span className="font-mono text-brand-600 dark:text-brand-300">{ctrl.val.toFixed(1)}</span>
               </div>
               <input
                 type="range"
@@ -150,7 +150,7 @@ function AtomExplorer() {
   }[selected];
 
   return (
-    <div className="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-cyan-50 p-5">
+    <div className="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-cyan-50 p-5 dark:border-sky-500/25 dark:from-[#0F223A] dark:via-[#17102E] dark:to-[#102938]">
       <div className="grid gap-5 md:grid-cols-[200px_1fr] items-center">
         <div className="relative mx-auto flex h-44 w-44 items-center justify-center rounded-full bg-[#0C1D3A] shadow-inner">
           <div className="absolute h-36 w-36 rounded-full border border-sky-400/45 animate-spin" style={{ animationDuration: '9s' }}>
@@ -176,7 +176,7 @@ function AtomExplorer() {
                   'rounded-full px-3.5 py-1.5 text-xs font-bold capitalize transition-all',
                   selected === p
                     ? 'bg-sky-600 text-white shadow-md scale-105'
-                    : 'bg-white border border-sky-200 text-sky-800 hover:bg-sky-100'
+                    : 'bg-white border border-sky-200 text-sky-800 hover:bg-sky-100 dark:border-sky-500/30 dark:bg-[#20173D] dark:text-sky-200 dark:hover:bg-sky-500/20'
                 )}
               >
                 {p}
@@ -224,13 +224,13 @@ function BinarySearchExplorer() {
   };
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5">
+    <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5 dark:border-emerald-500/25 dark:from-[#0E2823] dark:via-[#17102E] dark:to-[#0F2A2B]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h4 className="font-display text-sm font-bold text-emerald-950">
+          <h4 className="font-display text-sm font-bold text-emerald-950 dark:text-emerald-200">
             Interactive Binary Search Stepper
           </h4>
-          <p className="text-xs text-emerald-700">
+          <p className="text-xs text-emerald-700 dark:text-emerald-300/90">
             Click any value as target, then watch the search space cut in half!
           </p>
         </div>
@@ -253,10 +253,10 @@ function BinarySearchExplorer() {
                   : isMid
                     ? 'bg-amber-400 border-amber-500 text-brand-900 scale-105 shadow-md'
                     : outOfRange
-                      ? 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'
+                      ? 'bg-slate-100 border-slate-200 text-slate-400 opacity-50 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-500'
                       : num === target
-                        ? 'bg-white border-brand-500 text-brand-700'
-                        : 'bg-white border-emerald-200 text-emerald-900 hover:border-emerald-400'
+                        ? 'bg-white border-brand-500 text-brand-700 dark:bg-[#20173D] dark:text-brand-200'
+                        : 'bg-white border-emerald-200 text-emerald-900 hover:border-emerald-400 dark:bg-[#20173D] dark:border-emerald-500/30 dark:text-emerald-200 dark:hover:border-emerald-400'
               )}
             >
               <span>{num}</span>
@@ -267,9 +267,9 @@ function BinarySearchExplorer() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-semibold text-slate-700">
-          Target: <span className="font-mono font-bold text-brand-700">{target}</span> • Mid check:{' '}
-          <span className="font-mono font-bold text-amber-700">{arr[mid]}</span>
+        <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          Target: <span className="font-mono font-bold text-brand-700 dark:text-brand-300">{target}</span> • Mid check:{' '}
+          <span className="font-mono font-bold text-amber-700 dark:text-amber-300">{arr[mid]}</span>
           {found && <span className="ml-2 text-emerald-600 font-bold">✓ Found in {steps} steps!</span>}
         </p>
         <div className="flex items-center gap-2">
@@ -292,7 +292,7 @@ function CircuitExplorer() {
   const glow = Math.min(1, current / 6);
 
   return (
-    <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-5">
+    <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-5 dark:border-amber-500/25 dark:from-[#2C1F0E] dark:via-[#17102E] dark:to-[#2C1810]">
       <div className="grid gap-5 md:grid-cols-[160px_1fr] items-center">
         <div className="mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-2xl bg-[#1E1433] p-4 shadow-inner">
           <div
@@ -310,13 +310,13 @@ function CircuitExplorer() {
         </div>
 
         <div className="space-y-3">
-          <h4 className="font-display text-sm font-bold text-amber-950">
+          <h4 className="font-display text-sm font-bold text-amber-950 dark:text-amber-200">
             Interactive Ohm’s Law Bulb Lab (V = I × R)
           </h4>
-          <label className="block text-xs font-semibold text-slate-700">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
             <div className="flex justify-between mb-1">
               <span>Voltage (V)</span>
-              <span className="font-mono text-amber-700">{voltage} V</span>
+              <span className="font-mono text-amber-700 dark:text-amber-300">{voltage} V</span>
             </div>
             <input
               type="range"
@@ -327,10 +327,10 @@ function CircuitExplorer() {
               className="w-full accent-amber-500 cursor-pointer"
             />
           </label>
-          <label className="block text-xs font-semibold text-slate-700">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
             <div className="flex justify-between mb-1">
               <span>Resistance (Ω)</span>
-              <span className="font-mono text-rose-600">{resistance} Ω</span>
+              <span className="font-mono text-rose-600 dark:text-rose-400">{resistance} Ω</span>
             </div>
             <input
               type="range"
@@ -358,7 +358,7 @@ function TrigExplorer() {
   const y = 115 - sinV * r;
 
   return (
-    <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-5">
+    <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-5 dark:border-indigo-500/25 dark:from-[#16173B] dark:via-[#17102E] dark:to-[#10253B]">
       <div className="grid gap-5 md:grid-cols-[200px_1fr] items-center">
         <svg viewBox="0 0 185 135" className="w-full rounded-xl bg-[#181038] shadow-inner">
           <circle cx={90} cy={115} r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeDasharray="4 4" />
@@ -369,13 +369,13 @@ function TrigExplorer() {
           <circle cx={x} cy={y} r={5} fill="#fde047" />
         </svg>
         <div className="space-y-3">
-          <h4 className="font-display text-sm font-bold text-indigo-950">
+          <h4 className="font-display text-sm font-bold text-indigo-950 dark:text-indigo-200">
             Right Triangle & Unit Angle Explorer
           </h4>
-          <label className="block text-xs font-semibold text-slate-700">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
             <div className="flex justify-between mb-1">
               <span>Angle θ</span>
-              <span className="font-mono font-bold text-indigo-700">{deg}°</span>
+              <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300">{deg}°</span>
             </div>
             <input
               type="range"
@@ -387,17 +387,17 @@ function TrigExplorer() {
             />
           </label>
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-xl bg-rose-50 border border-rose-200 p-2 text-center">
-              <p className="text-[10px] font-bold text-rose-600">sin θ</p>
-              <p className="font-mono text-sm font-extrabold text-rose-800">{sinV.toFixed(2)}</p>
+            <div className="rounded-xl bg-rose-50 border border-rose-200 p-2 text-center dark:bg-rose-500/15 dark:border-rose-500/30">
+              <p className="text-[10px] font-bold text-rose-600 dark:text-rose-300">sin θ</p>
+              <p className="font-mono text-sm font-extrabold text-rose-800 dark:text-rose-200">{sinV.toFixed(2)}</p>
             </div>
-            <div className="rounded-xl bg-sky-50 border border-sky-200 p-2 text-center">
-              <p className="text-[10px] font-bold text-sky-600">cos θ</p>
-              <p className="font-mono text-sm font-extrabold text-sky-800">{cosV.toFixed(2)}</p>
+            <div className="rounded-xl bg-sky-50 border border-sky-200 p-2 text-center dark:bg-sky-500/15 dark:border-sky-500/30">
+              <p className="text-[10px] font-bold text-sky-600 dark:text-sky-300">cos θ</p>
+              <p className="font-mono text-sm font-extrabold text-sky-800 dark:text-sky-200">{cosV.toFixed(2)}</p>
             </div>
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-2 text-center">
-              <p className="text-[10px] font-bold text-amber-600">tan θ</p>
-              <p className="font-mono text-sm font-extrabold text-amber-800">{tanV}</p>
+            <div className="rounded-xl bg-amber-50 border border-amber-200 p-2 text-center dark:bg-amber-500/15 dark:border-amber-500/30">
+              <p className="text-[10px] font-bold text-amber-600 dark:text-amber-300">tan θ</p>
+              <p className="font-mono text-sm font-extrabold text-amber-800 dark:text-amber-200">{tanV}</p>
             </div>
           </div>
         </div>
@@ -424,7 +424,7 @@ function StageExplorer({ type }: { type: 'story-arc' | 'ecosystem' }) {
   const [idx, setIdx] = useState(0);
 
   return (
-    <div className="rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-rose-50 p-5">
+    <div className="rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-rose-50 p-5 dark:border-brand-500/25 dark:from-[#211740] dark:via-[#17102E] dark:to-[#2B1426]">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
         {stages.map((s, i) => (
           <button
@@ -434,7 +434,7 @@ function StageExplorer({ type }: { type: 'story-arc' | 'ecosystem' }) {
               'rounded-xl border-2 p-2.5 text-center transition-all',
               idx === i
                 ? 'border-brand-600 bg-brand-600 text-white shadow-md scale-[1.03]'
-                : 'border-brand-100 bg-white text-brand-900 hover:bg-brand-50'
+                : 'border-brand-100 bg-white text-brand-900 hover:bg-brand-50 dark:border-brand-500/25 dark:bg-[#20173D] dark:text-brand-100 dark:hover:bg-[#2B1F50]'
             )}
           >
             <div className="text-xl mb-0.5">{s.icon}</div>
@@ -442,8 +442,8 @@ function StageExplorer({ type }: { type: 'story-arc' | 'ecosystem' }) {
           </button>
         ))}
       </div>
-      <div className="rounded-xl bg-white border border-brand-100 p-3.5 text-sm text-slate-700 font-medium">
-        <span className="font-bold text-brand-700">{stages[idx].label}:</span> {stages[idx].desc}
+      <div className="rounded-xl bg-white border border-brand-100 p-3.5 text-sm text-slate-700 font-medium dark:border-brand-500/20 dark:bg-[#20173D] dark:text-slate-200">
+        <span className="font-bold text-brand-700 dark:text-brand-300">{stages[idx].label}:</span> {stages[idx].desc}
       </div>
     </div>
   );

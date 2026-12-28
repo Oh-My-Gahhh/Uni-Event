@@ -71,7 +71,7 @@ export function LearnHubPage() {
               'rounded-full px-4 py-1.5 text-xs font-bold transition-all border',
               subject === 'all'
                 ? 'bg-brand-600 border-brand-600 text-white shadow-sm'
-                : 'bg-white border-brand-200 text-slate-700 hover:bg-brand-50'
+                : 'bg-white border-brand-200 text-slate-700 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-[#17102E] dark:text-slate-200 dark:hover:bg-[#20173D]'
             )}
           >
             All Subjects
@@ -84,7 +84,7 @@ export function LearnHubPage() {
                 'rounded-full px-3.5 py-1.5 text-xs font-bold transition-all border flex items-center gap-1',
                 subject === key
                   ? 'bg-brand-600 border-brand-600 text-white shadow-sm'
-                  : 'bg-white border-brand-200 text-slate-700 hover:bg-brand-50'
+                  : 'bg-white border-brand-200 text-slate-700 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-[#17102E] dark:text-slate-200 dark:hover:bg-[#20173D]'
               )}
             >
               <span>{SUBJECT_META[key].icon}</span>
@@ -119,13 +119,13 @@ export function LearnHubPage() {
       {isLoading ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-80 rounded-3xl bg-brand-100/60 animate-pulse" />
+            <div key={i} className="h-80 rounded-3xl bg-brand-100/60 dark:bg-brand-500/15 animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
         <Card className="p-12 text-center">
           <p className="text-4xl mb-3">🔍</p>
-          <h3 className="font-display text-lg font-bold text-brand-900">No matching courses</h3>
+          <h3 className="font-display text-lg font-bold text-brand-900 dark:text-brand-50">No matching courses</h3>
           <p className="text-sm text-muted-foreground mt-1">
             Try clearing your search or switching subject filters.
           </p>
@@ -184,23 +184,23 @@ export function LearnHubPage() {
                     {course.subtitle}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600 mb-4">
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300 mb-4">
                     <span className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-brand-500" /> {course.duration}
+                      <Clock className="h-3.5 w-3.5 text-brand-500 dark:text-brand-300" /> {course.duration}
                     </span>
                     <span className="flex items-center gap-1">
                       <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {course.rating}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-sky-500" /> {formatNumber(course.learners)}
+                      <Users className="h-3.5 w-3.5 text-sky-500 dark:text-sky-400" /> {formatNumber(course.learners)}
                     </span>
                   </div>
 
                   <div className="mt-auto space-y-3">
                     <div>
                       <div className="flex justify-between text-xs font-bold mb-1.5">
-                        <span className="text-brand-700">{doneCount}/{course.chapters.length} chapters</span>
-                        <span className="text-amber-600">+{course.xpReward} XP</span>
+                        <span className="text-brand-700 dark:text-brand-300">{doneCount}/{course.chapters.length} chapters</span>
+                        <span className="text-amber-600 dark:text-amber-400">+{course.xpReward} XP</span>
                       </div>
                       <Progress value={pct} />
                     </div>

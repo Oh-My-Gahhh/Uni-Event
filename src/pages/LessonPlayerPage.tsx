@@ -66,7 +66,7 @@ export function LessonPlayerPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/learn"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 dark:text-brand-300 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Learn Hub
         </Link>
@@ -114,8 +114,8 @@ export function LessonPlayerPage() {
                   className={cn(
                     'flex w-full items-start gap-2.5 rounded-xl border p-3 text-left transition-all',
                     active
-                      ? 'border-brand-500 bg-brand-50 shadow-sm'
-                      : 'border-brand-100 bg-white hover:bg-brand-50/40'
+                      ? 'border-brand-500 bg-brand-50 shadow-sm dark:bg-brand-500/20'
+                      : 'border-brand-100 bg-white hover:bg-brand-50/40 dark:border-brand-500/20 dark:bg-[#20173D]/50 dark:hover:bg-[#20173D]'
                   )}
                 >
                   <div className="mt-0.5 shrink-0">
@@ -125,7 +125,7 @@ export function LessonPlayerPage() {
                       <span
                         className={cn(
                           'flex h-4.5 w-4.5 items-center justify-center rounded-full text-[10px] font-extrabold',
-                          active ? 'bg-brand-600 text-white' : 'bg-brand-100 text-brand-700'
+                          active ? 'bg-brand-600 text-white' : 'bg-brand-100 text-brand-700 dark:bg-brand-500/25 dark:text-brand-200'
                         )}
                       >
                         {idx + 1}
@@ -133,7 +133,7 @@ export function LessonPlayerPage() {
                     )}
                   </div>
                   <div>
-                    <p className={cn('text-xs font-bold leading-snug', active ? 'text-brand-900' : 'text-slate-700')}>
+                    <p className={cn('text-xs font-bold leading-snug', active ? 'text-brand-900 dark:text-brand-50' : 'text-slate-700 dark:text-slate-300')}>
                       {ch.title}
                     </p>
                     <p className="text-[10px] text-muted-foreground mt-0.5">{ch.duration}</p>
@@ -153,10 +153,10 @@ export function LessonPlayerPage() {
                 <Badge variant="outline">{chapter.duration}</Badge>
                 {isCompleted && <Badge variant="emerald">✓ Completed</Badge>}
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-brand-900">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-brand-900 dark:text-brand-50">
                 {chapter.title}
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                 {chapter.summary}
               </p>
             </div>
@@ -173,38 +173,38 @@ export function LessonPlayerPage() {
 
             {/* Key Takeaways */}
             <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
-              <div className="rounded-2xl border border-brand-100 bg-brand-50/50 p-4">
-                <h3 className="font-display text-sm font-extrabold text-brand-900 mb-2.5">
+              <div className="rounded-2xl border border-brand-100 bg-brand-50/50 p-4 dark:border-brand-500/20 dark:bg-[#20173D]/60">
+                <h3 className="font-display text-sm font-extrabold text-brand-900 dark:text-brand-50 mb-2.5">
                   Key Concept Takeaways
                 </h3>
                 <ul className="space-y-2">
                   {chapter.keyTakeaways.map((tip) => (
-                    <li key={tip} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                    <li key={tip} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{tip}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-4 flex flex-col justify-center">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1.5">
+              <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-4 flex flex-col justify-center dark:border-amber-500/30 dark:from-amber-950/40 dark:to-orange-950/30">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1.5">
                   <Lightbulb className="h-4 w-4" /> Mind-Blowing Fact
                 </div>
-                <p className="text-xs sm:text-sm font-medium text-amber-950 leading-relaxed">
+                <p className="text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-100 leading-relaxed">
                   {chapter.funFact}
                 </p>
               </div>
             </div>
 
             {/* Inline Quick-Check Quiz */}
-            <div className="rounded-2xl border-2 border-brand-200 bg-white p-5">
+            <div className="rounded-2xl border-2 border-brand-200 bg-white p-5 dark:border-brand-500/30 dark:bg-[#20173D]/60">
               <div className="flex items-center justify-between mb-3">
                 <Badge variant="solid">
                   <Sparkles className="h-3 w-3" /> Quick Concept Check
                 </Badge>
-                <span className="text-xs font-bold text-amber-600">+{chapter.quiz.xp} XP</span>
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-400">+{chapter.quiz.xp} XP</span>
               </div>
-              <h3 className="font-display text-base sm:text-lg font-extrabold text-brand-900 mb-4">
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-brand-900 dark:text-brand-50 mb-4">
                 {chapter.quiz.question}
               </h3>
 
@@ -221,12 +221,12 @@ export function LessonPlayerPage() {
                       className={cn(
                         'flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left text-sm font-semibold transition-all',
                         selectedOption === null
-                          ? 'border-brand-100 bg-brand-50/40 hover:border-brand-400 hover:bg-brand-50'
+                          ? 'border-brand-100 bg-brand-50/40 hover:border-brand-400 hover:bg-brand-50 dark:border-brand-500/25 dark:bg-[#17102E] dark:text-slate-100 dark:hover:border-brand-400 dark:hover:bg-[#2B1F50]'
                           : right
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                            ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
                             : chosen
-                              ? 'border-rose-400 bg-rose-50 text-rose-700'
-                              : 'border-slate-100 bg-slate-50 text-slate-400'
+                              ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
+                              : 'border-slate-100 bg-slate-50 text-slate-400 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-500'
                       )}
                     >
                       <span>{opt}</span>
@@ -238,7 +238,7 @@ export function LessonPlayerPage() {
               </div>
 
               {selectedOption !== null && (
-                <div className="mt-4 rounded-xl bg-brand-50 p-3.5 text-xs sm:text-sm text-brand-900 animate-pop-in">
+                <div className="mt-4 rounded-xl bg-brand-50 p-3.5 text-xs sm:text-sm text-brand-900 dark:bg-brand-500/15 dark:text-brand-100 animate-pop-in">
                   <span className="font-bold">
                     {isCorrect ? '🎉 Nailed it! ' : '💡 Close! '}
                   </span>
@@ -248,7 +248,7 @@ export function LessonPlayerPage() {
             </div>
 
             {/* Footer Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-brand-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-brand-100 dark:border-brand-500/20">
               <Button
                 variant="outline"
                 disabled={chapterIdx === 0}

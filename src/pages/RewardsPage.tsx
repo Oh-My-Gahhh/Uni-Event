@@ -71,13 +71,13 @@ export function RewardsPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-5 space-y-3">
                   <div>
-                    <h3 className="font-display text-lg font-extrabold text-brand-900">{item.name}</h3>
+                    <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50">{item.name}</h3>
                     <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                       {item.description}
                     </p>
                   </div>
                   <div className="mt-auto pt-3 flex items-center justify-between">
-                    <span className="flex items-center gap-1 text-sm font-extrabold text-amber-600">
+                    <span className="flex items-center gap-1 text-sm font-extrabold text-amber-600 dark:text-amber-400">
                       <Coins className="h-4 w-4" /> {item.price}
                     </span>
                     <Button
@@ -125,12 +125,12 @@ export function RewardsPage() {
                   <Badge variant={unlocked ? 'gold' : 'outline'} className="mb-1.5 text-[10px]">
                     {b.rarity}
                   </Badge>
-                  <h3 className="font-display text-base font-extrabold text-brand-900">{b.title}</h3>
+                  <h3 className="font-display text-base font-extrabold text-brand-900 dark:text-brand-50">{b.title}</h3>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                     {b.description}
                   </p>
                 </div>
-                <p className="text-[11px] font-bold text-brand-600 flex items-center justify-center gap-1">
+                <p className="text-[11px] font-bold text-brand-600 dark:text-brand-300 flex items-center justify-center gap-1">
                   <Sparkles className="h-3 w-3" /> +{b.xpBonus} XP • {b.requirementText}
                 </p>
               </Card>

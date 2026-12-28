@@ -41,6 +41,7 @@ export function CompetePage() {
         id: 'me',
         name: `${profile.name} (You)`,
         avatar: profile.avatar,
+        avatarImage: profile.avatarImage,
         grade: `Track ${profile.gradeTrack}`,
         xp: profile.xp,
         streak: profile.streak,
@@ -126,7 +127,7 @@ export function CompetePage() {
 
       {/* Live Tournaments */}
       <div className="space-y-4">
-        <h2 className="font-display text-xl font-extrabold text-brand-900 flex items-center gap-2">
+        <h2 className="font-display text-xl font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
           <Zap className="h-5 w-5 text-amber-500" /> Active Tournaments
         </h2>
         <div className="grid gap-5 md:grid-cols-3">
@@ -176,7 +177,7 @@ export function CompetePage() {
             <Badge variant="gold" className="mb-2">
               <Crown className="h-3.5 w-3.5" /> Season Champions
             </Badge>
-            <h2 className="font-display text-2xl font-extrabold text-brand-900">
+            <h2 className="font-display text-2xl font-extrabold text-brand-900 dark:text-brand-50">
               Weekly Top 3 Podium
             </h2>
           </div>
@@ -188,11 +189,22 @@ export function CompetePage() {
               const heights = rank === 1 ? 'h-44 bg-gradient-to-b from-amber-400 to-orange-500' : rank === 2 ? 'h-32 bg-gradient-to-b from-slate-300 to-slate-400' : 'h-24 bg-gradient-to-b from-amber-600 to-amber-800';
               return (
                 <div key={p.id} className="flex flex-1 flex-col items-center">
-                  <span className={cn('text-3xl mb-1', rank === 1 && 'animate-bounce')}>{p.avatar}</span>
-                  <p className="text-xs font-extrabold text-brand-900 text-center leading-tight line-clamp-1">
+                  {p.avatarImage ? (
+                    <img
+                      src={p.avatarImage}
+                      alt={p.name}
+                      className={cn(
+                        'h-11 w-11 rounded-full object-cover ring-2 ring-white shadow-md mb-1.5',
+                        rank === 1 && 'animate-bounce'
+                      )}
+                    />
+                  ) : (
+                    <span className={cn('text-3xl mb-1', rank === 1 && 'animate-bounce')}>{p.avatar}</span>
+                  )}
+                  <p className="text-xs font-extrabold text-brand-900 dark:text-brand-50 text-center leading-tight line-clamp-1">
                     {p.name.split(' ')[0]}
                   </p>
-                  <p className="text-[11px] font-bold text-brand-600 mb-2">{p.xp} XP</p>
+                  <p className="text-[11px] font-bold text-brand-600 dark:text-brand-300 mb-2">{p.xp} XP</p>
                   <div className={cn('flex w-full items-center justify-center rounded-t-2xl font-display text-2xl font-extrabold text-white shadow-md', heights)}>
                     #{rank}
                   </div>
@@ -205,17 +217,17 @@ export function CompetePage() {
         {/* Full Leaderboard */}
         <Card className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h2 className="font-display text-xl font-extrabold text-brand-900 flex items-center gap-2">
-              <Trophy className="h-5 w-5 text-brand-600" /> Standings
+            <h2 className="font-display text-xl font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
+              <Trophy className="h-5 w-5 text-brand-600 dark:text-brand-300" /> Standings
             </h2>
-            <div className="flex rounded-xl bg-brand-50 p-1 border border-brand-100">
+            <div className="flex rounded-xl bg-brand-50 p-1 border border-brand-100 dark:border-brand-500/20 dark:bg-[#20173D]">
               {(['global', 'school', 'friends'] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setFilter(tab)}
                   className={cn(
                     'rounded-lg px-3 py-1 text-xs font-bold capitalize transition-all',
-                    filter === tab ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-500'
+                    filter === tab ? 'bg-white text-brand-800 shadow-sm dark:bg-brand-600 dark:text-white' : 'text-slate-500 dark:text-slate-300'
                   )}
                 >
                   {tab}
@@ -231,27 +243,35 @@ export function CompetePage() {
                 className={cn(
                   'flex items-center justify-between rounded-2xl border px-4 py-3 transition-all',
                   p.isCurrentUser
-                    ? 'border-brand-500 bg-brand-50 shadow-sm ring-2 ring-brand-200'
-                    : 'border-brand-100 bg-white hover:bg-brand-50/40'
+                    ? 'border-brand-500 bg-brand-50 shadow-sm ring-2 ring-brand-200 dark:bg-brand-500/20 dark:ring-brand-500/30'
+                    : 'border-brand-100 bg-white hover:bg-brand-50/40 dark:border-brand-500/20 dark:bg-[#20173D]/50 dark:hover:bg-[#20173D]'
                 )}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-7 text-center font-display text-sm font-extrabold text-brand-700 shrink-0">
+                  <span className="w-7 text-center font-display text-sm font-extrabold text-brand-700 dark:text-brand-300 shrink-0">
                     {idx + 1}
                   </span>
-                  <span className="text-2xl shrink-0">{p.avatar}</span>
+                  {p.avatarImage ? (
+                    <img
+                      src={p.avatarImage}
+                      alt={p.name}
+                      className="h-9 w-9 rounded-full object-cover shrink-0 ring-2 ring-brand-200 dark:ring-brand-500/40"
+                    />
+                  ) : (
+                    <span className="text-2xl shrink-0">{p.avatar}</span>
+                  )}
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-brand-900 truncate">{p.name}</p>
+                    <p className="text-sm font-bold text-brand-900 dark:text-brand-50 truncate">{p.name}</p>
                     <p className="text-[11px] text-muted-foreground truncate">
                       {p.school} • {p.division}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 shrink-0">
-                  <span className="hidden sm:flex items-center gap-1 text-xs font-bold text-orange-600">
+                  <span className="hidden sm:flex items-center gap-1 text-xs font-bold text-orange-600 dark:text-orange-400">
                     <Flame className="h-3.5 w-3.5 fill-orange-500" /> {p.streak}
                   </span>
-                  <span className="font-display text-sm font-extrabold text-brand-700">
+                  <span className="font-display text-sm font-extrabold text-brand-700 dark:text-brand-300">
                     {p.xp.toLocaleString()} XP
                   </span>
                 </div>
@@ -275,15 +295,22 @@ export function CompetePage() {
             </div>
 
             {/* Score Versus Bar */}
-            <div className="grid grid-cols-2 gap-3 rounded-2xl bg-brand-50 p-3.5 border border-brand-100">
+            <div className="grid grid-cols-2 gap-3 rounded-2xl bg-brand-50 p-3.5 border border-brand-100 dark:border-brand-500/20 dark:bg-[#20173D]">
               <div>
-                <p className="text-[11px] font-bold text-brand-700">You {profile.avatar}</p>
-                <p className="font-display text-xl font-extrabold text-brand-900">{myScore}</p>
+                <p className="flex items-center gap-1.5 text-[11px] font-bold text-brand-700 dark:text-brand-300">
+                  You{' '}
+                  {profile.avatarImage ? (
+                    <img src={profile.avatarImage} alt={profile.name} className="h-4 w-4 rounded-full object-cover" />
+                  ) : (
+                    profile.avatar
+                  )}
+                </p>
+                <p className="font-display text-xl font-extrabold text-brand-900 dark:text-brand-50">{myScore}</p>
                 <Progress value={Math.min(100, (myScore / 600) * 100)} className="h-1.5 mt-1" />
               </div>
               <div className="text-right">
-                <p className="text-[11px] font-bold text-rose-600">🤖 RivalBot</p>
-                <p className="font-display text-xl font-extrabold text-rose-700">{rivalScore}</p>
+                <p className="text-[11px] font-bold text-rose-600 dark:text-rose-400">🤖 RivalBot</p>
+                <p className="font-display text-xl font-extrabold text-rose-700 dark:text-rose-300">{rivalScore}</p>
                 <Progress
                   value={Math.min(100, (rivalScore / 600) * 100)}
                   className="h-1.5 mt-1"
@@ -296,7 +323,7 @@ export function CompetePage() {
               <p className="text-xs font-bold text-muted-foreground mb-1">
                 Question {qIdx + 1} of {activeTour.questions.length}
               </p>
-              <h3 className="font-display text-lg font-extrabold text-brand-900">
+              <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50">
                 {activeTour.questions[qIdx].question}
               </h3>
             </div>
@@ -312,12 +339,12 @@ export function CompetePage() {
                     className={cn(
                       'flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left text-sm font-semibold transition-all',
                       picked === null
-                        ? 'border-brand-100 bg-brand-50/40 hover:border-brand-500 hover:bg-brand-50'
+                        ? 'border-brand-100 bg-brand-50/40 hover:border-brand-500 hover:bg-brand-50 dark:border-brand-500/25 dark:bg-[#20173D] dark:text-slate-100 dark:hover:border-brand-400 dark:hover:bg-[#2B1F50]'
                         : isRight
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
                           : chosen
-                            ? 'border-rose-400 bg-rose-50 text-rose-700'
-                            : 'border-slate-100 bg-slate-50 text-slate-400'
+                            ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
+                            : 'border-slate-100 bg-slate-50 text-slate-400 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-500'
                     )}
                   >
                     <span>{opt}</span>
@@ -333,12 +360,12 @@ export function CompetePage() {
         {activeTour && finished && (
           <div className="text-center space-y-4 py-2">
             <div className="text-5xl">{myScore >= rivalScore ? '🏆' : '⚔️'}</div>
-            <h2 className="font-display text-3xl font-extrabold text-brand-900">
+            <h2 className="font-display text-3xl font-extrabold text-brand-900 dark:text-brand-50">
               {myScore >= rivalScore ? 'Victory!' : 'Close Battle!'}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Final Score: <span className="font-bold text-brand-700">{myScore}</span> vs RivalBot{' '}
-              <span className="font-bold text-rose-600">{rivalScore}</span>
+              Final Score: <span className="font-bold text-brand-700 dark:text-brand-300">{myScore}</span> vs RivalBot{' '}
+              <span className="font-bold text-rose-600 dark:text-rose-400">{rivalScore}</span>
             </p>
             <Badge variant="gold" className="text-sm px-4 py-1">
               {myScore >= rivalScore

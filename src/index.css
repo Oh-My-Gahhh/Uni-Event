@@ -24,6 +24,26 @@
     --radius: 1rem;
   }
 
+  .dark {
+    --background: 254 56% 8%;
+    --foreground: 260 100% 97%;
+    --card: 255 48% 12%;
+    --card-foreground: 260 100% 97%;
+    --primary: 263 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 255 38% 19%;
+    --secondary-foreground: 263 85% 84%;
+    --muted: 255 36% 17%;
+    --muted-foreground: 258 22% 72%;
+    --accent: 38 92% 55%;
+    --accent-foreground: 260 44% 14%;
+    --destructive: 350 84% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 255 38% 24%;
+    --input: 255 36% 24%;
+    --ring: 263 85% 65%;
+  }
+
   * {
     @apply border-border;
   }
@@ -54,6 +74,13 @@
       #ffffff;
   }
 
+  .dark .bg-card-mesh {
+    background:
+      radial-gradient(circle at 95% 8%, rgba(139, 92, 246, 0.16) 0%, transparent 44%),
+      radial-gradient(circle at 5% 92%, rgba(251, 191, 36, 0.08) 0%, transparent 38%),
+      #17102E;
+  }
+
   .text-gradient-brand {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-700 via-brand-500 to-fuchsia-600;
   }
@@ -64,6 +91,12 @@
 
   .glass-panel {
     background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .dark .glass-panel {
+    background: rgba(18, 12, 36, 0.84);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
@@ -82,6 +115,11 @@
     background-image: radial-gradient(rgba(109, 40, 217, 0.12) 1px, transparent 1px);
     background-size: 20px 20px;
   }
+
+  .dark .dot-pattern {
+    background-image: radial-gradient(rgba(167, 139, 250, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
 }
 
 /* Smooth custom scrollbar */
@@ -98,6 +136,15 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #9f60fc;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #120c24;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3e2e6b;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6d28d9;
 }
 
 /* 3D card helper for interactive flip cards */

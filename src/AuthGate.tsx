@@ -69,7 +69,7 @@ function Synced({ userId, name }: { userId: string; name: string }) {
     <>
       <App />
       <FocusTimer />
-      <button onClick={signOut} title="Sign out" aria-label="Sign out" className="fixed bottom-20 right-4 z-50 rounded-full bg-slate-900 p-3 text-white shadow-lg transition hover:scale-110"><LogOut size={18} /></button>
+      <button onClick={signOut} title="Sign out" aria-label="Sign out" className="fixed bottom-20 right-4 z-50 rounded-full border border-transparent bg-slate-900 p-3 text-white shadow-lg transition hover:scale-110 dark:border-brand-500/35 dark:bg-[#20173D] dark:hover:bg-[#2D2252]"><LogOut size={18} /></button>
     </>
   );
 }

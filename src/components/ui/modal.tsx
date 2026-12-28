@@ -29,13 +29,13 @@ export function Modal({ open, onClose, children, className }: ModalProps) {
       />
       <div
         className={cn(
-          'relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 shadow-2xl animate-pop-in',
+          'relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-brand-100 bg-white p-6 text-foreground shadow-2xl animate-pop-in dark:border-brand-500/25 dark:bg-[#17102E]',
           className
         )}
       >
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground hover:bg-brand-50 hover:text-brand-700 transition-colors"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-500/20 dark:hover:text-brand-200 transition-colors"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />

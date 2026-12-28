@@ -312,11 +312,16 @@ export const useAppStore = create<AppState>()(
           '11-12': 'Grade 11–12',
           pro: 'College & Pro',
         };
+        const externalAvatarUrl =
+          profile.avatarImage && /^https?:\/\//i.test(profile.avatarImage)
+            ? profile.avatarImage
+            : undefined;
         const newPost: CommunityPost = {
           ...draft,
           id: `post-${uid()}`,
           author: profile.name,
           authorAvatar: profile.avatar,
+          authorAvatarImage: externalAvatarUrl,
           authorBadge: profile.activeTitle,
           grade: gradeMap[profile.gradeTrack],
           likes: 1,
@@ -352,6 +357,10 @@ export const useAppStore = create<AppState>()(
 
       addComment: (postId, content) => {
         const { profile } = get();
+        const externalAvatarUrl =
+          profile.avatarImage && /^https?:\/\//i.test(profile.avatarImage)
+            ? profile.avatarImage
+            : undefined;
         set((s) => ({
           posts: s.posts.map((p) =>
             p.id === postId
@@ -363,6 +372,7 @@ export const useAppStore = create<AppState>()(
                       id: uid(),
                       author: profile.name,
                       avatar: profile.avatar,
+                      avatarImage: externalAvatarUrl,
                       content,
                       createdAt: Date.now(),
                     },

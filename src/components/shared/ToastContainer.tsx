@@ -18,17 +18,17 @@ export function ToastContainer() {
           warning: <AlertTriangle className="h-5 w-5 text-rose-500 shrink-0" />,
         };
         const borderMap = {
-          success: 'border-emerald-200',
-          xp: 'border-amber-200 bg-gradient-to-r from-white to-amber-50',
-          info: 'border-brand-200',
-          warning: 'border-rose-200',
+          success: 'border-emerald-200 dark:border-emerald-500/35',
+          xp: 'border-amber-200 bg-gradient-to-r from-white to-amber-50 dark:border-amber-500/35 dark:from-[#1B1334] dark:to-amber-950/50',
+          info: 'border-brand-200 dark:border-brand-500/35',
+          warning: 'border-rose-200 dark:border-rose-500/35',
         };
 
         return (
           <div
             key={t.id}
             className={cn(
-              'flex min-w-[260px] max-w-sm items-start gap-3 rounded-2xl border bg-white p-3.5 shadow-xl animate-pop-in',
+              'flex min-w-[260px] max-w-sm items-start gap-3 rounded-2xl border bg-white p-3.5 shadow-xl animate-pop-in dark:bg-[#1B1334]',
               borderMap[t.tone]
             )}
           >

@@ -89,7 +89,7 @@ export function GamePlayPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-brand-900 flex items-center gap-2">
+            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
               <span>{game.badgeIcon}</span> {game.title}
             </h1>
             <p className="text-xs text-muted-foreground">{game.tagline}</p>
@@ -109,7 +109,7 @@ export function GamePlayPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card className="px-4 py-3 flex items-center justify-between">
           <span className="text-xs font-bold text-muted-foreground">Score</span>
-          <span className="font-display text-xl font-extrabold text-brand-700">{hud.score}</span>
+          <span className="font-display text-xl font-extrabold text-brand-700 dark:text-brand-300">{hud.score}</span>
         </Card>
         <Card className="px-4 py-3 flex items-center justify-between">
           <span className="text-xs font-bold text-muted-foreground">Combo</span>
@@ -158,7 +158,7 @@ export function GamePlayPage() {
           onGameOver={handleGameOver}
         />
         {hud.feedback && !gameOver && (
-          <div className="mt-3 flex items-center justify-between rounded-2xl border border-brand-100 bg-white px-4 py-2.5 text-xs font-semibold text-brand-800 shadow-sm">
+          <div className="mt-3 flex items-center justify-between rounded-2xl border border-brand-100 bg-white px-4 py-2.5 text-xs font-semibold text-brand-800 shadow-sm dark:border-brand-500/20 dark:bg-[#17102E] dark:text-brand-200">
             <span>🎮 {hud.feedback}</span>
             <span className="text-muted-foreground hidden sm:inline">
               {game.controls[0]}
@@ -178,23 +178,23 @@ export function GamePlayPage() {
               <Badge variant={gameOver.won ? 'gold' : 'default'} className="mb-2">
                 {gameOver.won ? 'Awesome Victory!' : 'Great Run!'}
               </Badge>
-              <h2 className="font-display text-3xl font-extrabold text-brand-900">
+              <h2 className="font-display text-3xl font-extrabold text-brand-900 dark:text-brand-50">
                 {gameOver.score} Points
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">{gameOver.summary}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-brand-50 border border-brand-200 p-3.5">
-                <Sparkles className="mx-auto h-5 w-5 text-brand-600 mb-1" />
-                <p className="font-display text-xl font-extrabold text-brand-800">
+              <div className="rounded-2xl bg-brand-50 border border-brand-200 p-3.5 dark:bg-brand-500/15 dark:border-brand-500/30">
+                <Sparkles className="mx-auto h-5 w-5 text-brand-600 dark:text-brand-300 mb-1" />
+                <p className="font-display text-xl font-extrabold text-brand-800 dark:text-brand-100">
                   +{gameOver.xpEarned} XP
                 </p>
                 <p className="text-[11px] text-muted-foreground">Added to Level</p>
               </div>
-              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
-                <Coins className="mx-auto h-5 w-5 text-amber-600 mb-1" />
-                <p className="font-display text-xl font-extrabold text-amber-800">
+              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 dark:bg-amber-500/15 dark:border-amber-500/30">
+                <Coins className="mx-auto h-5 w-5 text-amber-600 dark:text-amber-300 mb-1" />
+                <p className="font-display text-xl font-extrabold text-amber-800 dark:text-amber-100">
                   +{gameOver.coinsEarned}
                 </p>
                 <p className="text-[11px] text-muted-foreground">Quest Coins</p>
@@ -217,7 +217,7 @@ export function GamePlayPage() {
             {shared && (
               <button
                 onClick={() => navigate('/community')}
-                className="text-xs font-bold text-brand-600 hover:underline"
+                className="text-xs font-bold text-brand-600 dark:text-brand-300 hover:underline"
               >
                 View your achievement post in Community →
               </button>

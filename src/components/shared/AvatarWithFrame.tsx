@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface AvatarWithFrameProps {
   avatar: string;
+  image?: string;
+  alt?: string;
   frame?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
@@ -22,10 +25,20 @@ const FRAME_MAP: Record<string, string> = {
 
 export function AvatarWithFrame({
   avatar,
+  image,
+  alt = 'User avatar',
   frame = 'default',
   size = 'md',
   className,
 }: AvatarWithFrameProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [image]);
+
+  const showImage = Boolean(image) && !imgFailed;
+
   return (
     <div
       className={cn(
@@ -35,8 +48,17 @@ export function AvatarWithFrame({
         className
       )}
     >
-      <div className="flex h-full w-full items-center justify-center rounded-full bg-brand-50 select-none">
-        {avatar}
+      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-brand-50 dark:bg-[#20173D] select-none">
+        {showImage ? (
+          <img
+            src={image}
+            alt={alt}
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          avatar
+        )}
       </div>
     </div>
   );

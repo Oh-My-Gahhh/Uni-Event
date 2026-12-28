@@ -132,15 +132,15 @@ export function LandingPage() {
 
           {/* Interactive Mini-Quiz Preview Card right in Hero! */}
           <div className="relative z-10 animate-float-slow">
-            <div className="rounded-3xl border border-white/30 bg-white p-5 sm:p-6 text-foreground shadow-2xl">
+            <div className="rounded-3xl border border-white/30 bg-white p-5 sm:p-6 text-foreground shadow-2xl dark:border-brand-500/30 dark:bg-[#17102E]">
               <div className="flex items-center justify-between mb-4">
                 <Badge variant="solid">
                   <Zap className="h-3 w-3" /> Try Instant Quiz
                 </Badge>
-                <span className="text-xs font-bold text-amber-600">+{currentQuiz.xp} XP</span>
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-300">+{currentQuiz.xp} XP</span>
               </div>
 
-              <h3 className="font-display text-base sm:text-lg font-extrabold text-brand-900 leading-snug mb-4">
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-brand-900 dark:text-brand-50 leading-snug mb-4">
                 {currentQuiz.question}
               </h3>
 
@@ -155,12 +155,12 @@ export function LandingPage() {
                       className={cn(
                         'flex w-full items-center justify-between rounded-2xl border-2 px-4 py-3 text-left text-sm font-semibold transition-all',
                         picked === null
-                          ? 'border-brand-100 bg-brand-50/40 hover:border-brand-400 hover:bg-brand-50'
+                          ? 'border-brand-100 bg-brand-50/40 hover:border-brand-400 hover:bg-brand-50 dark:border-brand-500/25 dark:bg-[#20173D] dark:text-slate-100 dark:hover:border-brand-400 dark:hover:bg-[#2B1F50]'
                           : right
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                            ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
                             : chosen
-                              ? 'border-rose-400 bg-rose-50 text-rose-700'
-                              : 'border-slate-100 bg-slate-50 text-slate-400'
+                              ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
+                              : 'border-slate-100 bg-slate-50 text-slate-400 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-500'
                       )}
                     >
                       <span>{opt}</span>
@@ -172,11 +172,11 @@ export function LandingPage() {
               </div>
 
               {picked !== null && (
-                <div className="mt-4 rounded-2xl bg-brand-50 p-3.5 text-xs leading-relaxed text-brand-900 animate-pop-in">
+                <div className="mt-4 rounded-2xl bg-brand-50 p-3.5 text-xs leading-relaxed text-brand-900 dark:bg-brand-500/15 dark:text-brand-100 animate-pop-in">
                   <p className="font-bold mb-1">
                     {isCorrect ? '🎉 Spot on! XP added to your profile!' : '💡 Great try — here’s the insight:'}
                   </p>
-                  <p className="text-brand-800/90">{currentQuiz.explanation}</p>
+                  <p className="text-brand-800/90 dark:text-brand-200/90">{currentQuiz.explanation}</p>
                   <Button size="sm" variant="default" onClick={nextQuiz} className="mt-3">
                     Next Brain Teaser <ArrowRight className="h-3.5 w-3.5" />
                   </Button>
@@ -191,7 +191,7 @@ export function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <Badge variant="default" className="mb-3">Visual Concept Mastery</Badge>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-900">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-900 dark:text-brand-50">
             Explore Interactive Worlds
           </h2>
           <p className="mt-2 text-muted-foreground">
@@ -206,7 +206,7 @@ export function LandingPage() {
                 <div className={cn('mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl text-3xl transition-transform group-hover:scale-110 group-hover:rotate-3', meta.bg)}>
                   {meta.icon}
                 </div>
-                <h3 className="font-display text-sm font-bold text-brand-900">{meta.label}</h3>
+                <h3 className="font-display text-sm font-bold text-brand-900 dark:text-brand-50">{meta.label}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Interactive Labs</p>
               </Card>
             </Link>
@@ -221,7 +221,7 @@ export function LandingPage() {
             <Badge variant="gold" className="mb-2">
               <Gamepad2 className="h-3.5 w-3.5" /> Powered by Phaser 3 Engine
             </Badge>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-900">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-900 dark:text-brand-50">
               Real Browser Games That Teach
             </h2>
           </div>
@@ -275,7 +275,7 @@ export function LandingPage() {
                 <Badge variant="rose" className="mb-2">
                   <Trophy className="h-3.5 w-3.5" /> Weekly Legends
                 </Badge>
-                <h3 className="font-display text-2xl font-extrabold text-brand-900">
+                <h3 className="font-display text-2xl font-extrabold text-brand-900 dark:text-brand-50">
                   Climb the Leaderboard
                 </h3>
               </div>
@@ -287,21 +287,21 @@ export function LandingPage() {
               {LEADERBOARD_DATA.slice(0, 4).map((p, idx) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between rounded-2xl border border-brand-100 bg-white px-4 py-3"
+                  className="flex items-center justify-between rounded-2xl border border-brand-100 bg-white px-4 py-3 dark:border-brand-500/20 dark:bg-[#20173D]/70"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-6 text-center font-display text-sm font-extrabold text-brand-600">
+                    <span className="w-6 text-center font-display text-sm font-extrabold text-brand-600 dark:text-brand-300">
                       {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}
                     </span>
                     <span className="text-2xl">{p.avatar}</span>
                     <div>
-                      <p className="text-sm font-bold text-brand-900">{p.name}</p>
+                      <p className="text-sm font-bold text-brand-900 dark:text-brand-50">{p.name}</p>
                       <p className="text-[11px] text-muted-foreground">{p.school}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-extrabold text-brand-700">{p.xp.toLocaleString()} XP</p>
-                    <p className="text-[11px] font-semibold text-orange-600">🔥 {p.streak}d</p>
+                    <p className="text-sm font-extrabold text-brand-700 dark:text-brand-300">{p.xp.toLocaleString()} XP</p>
+                    <p className="text-[11px] font-semibold text-orange-600 dark:text-orange-400">🔥 {p.streak}d</p>
                   </div>
                 </div>
               ))}

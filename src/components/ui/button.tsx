@@ -12,11 +12,11 @@ const buttonVariants = cva(
         gold:
           'bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-brand-900 shadow-gold hover:brightness-105',
         secondary:
-          'bg-brand-100 text-brand-800 hover:bg-brand-200/80',
+          'bg-brand-100 text-brand-800 hover:bg-brand-200/80 dark:bg-brand-500/20 dark:text-brand-200 dark:hover:bg-brand-500/30',
         outline:
-          'border-2 border-brand-200 bg-white text-brand-800 hover:bg-brand-50 hover:border-brand-300',
+          'border-2 border-brand-200 bg-white text-brand-800 hover:bg-brand-50 hover:border-brand-300 dark:border-brand-500/35 dark:bg-[#20173D] dark:text-brand-100 dark:hover:bg-[#2B1F50]',
         ghost:
-          'text-foreground/80 hover:bg-brand-50 hover:text-brand-700',
+          'text-foreground/80 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-500/15 dark:hover:text-brand-200',
         emerald:
           'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:from-emerald-600 hover:to-teal-600',
         destructive:

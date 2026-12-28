@@ -82,6 +82,7 @@ export interface LeaderboardEntry {
   id: string;
   name: string;
   avatar: string;
+  avatarImage?: string;
   grade: string;
   xp: number;
   streak: number;
@@ -108,6 +109,7 @@ export interface PostComment {
   id: string;
   author: string;
   avatar: string;
+  avatarImage?: string;
   content: string;
   createdAt: number;
 }
@@ -116,6 +118,7 @@ export interface CommunityPost {
   id: string;
   author: string;
   authorAvatar: string;
+  authorAvatarImage?: string;
   authorBadge: string;
   grade: string;
   category: 'Achievement' | 'Q&A' | 'Study Tip' | 'Showcase';
@@ -168,6 +171,7 @@ export interface UserProfile {
   handle: string;
   bio: string;
   avatar: string;
+  avatarImage?: string;
   avatarFrame: string;
   gradeTrack: GradeTrack;
   activeTitle: string;

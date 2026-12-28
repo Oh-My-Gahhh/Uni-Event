@@ -61,7 +61,13 @@ export function DashboardPage() {
       <div className="relative overflow-hidden rounded-3xl bg-byjus-hero p-6 sm:p-8 text-white shadow-glow">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between relative z-10">
           <div className="flex items-center gap-4">
-            <AvatarWithFrame avatar={profile.avatar} frame={profile.avatarFrame} size="lg" />
+            <AvatarWithFrame
+              avatar={profile.avatar}
+              image={profile.avatarImage}
+              alt={profile.name}
+              frame={profile.avatarFrame}
+              size="lg"
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <Badge variant="glass">
@@ -110,10 +116,10 @@ export function DashboardPage() {
       {/* KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Total XP Earned', value: profile.xp.toLocaleString(), icon: Sparkles, color: 'text-brand-600', bg: 'bg-brand-100' },
-          { label: 'Quest Coins', value: profile.coins, icon: Coins, color: 'text-amber-600', bg: 'bg-amber-100' },
-          { label: 'Chapters Done', value: completedChapters.length, icon: BookOpen, color: 'text-sky-600', bg: 'bg-sky-100' },
-          { label: 'Badges Unlocked', value: `${unlockedBadges.length}/${BADGES.length}`, icon: Award, color: 'text-emerald-600', bg: 'bg-emerald-100' },
+          { label: 'Total XP Earned', value: profile.xp.toLocaleString(), icon: Sparkles, color: 'text-brand-600 dark:text-brand-300', bg: 'bg-brand-100 dark:bg-brand-500/20' },
+          { label: 'Quest Coins', value: profile.coins, icon: Coins, color: 'text-amber-600 dark:text-amber-300', bg: 'bg-amber-100 dark:bg-amber-500/20' },
+          { label: 'Chapters Done', value: completedChapters.length, icon: BookOpen, color: 'text-sky-600 dark:text-sky-300', bg: 'bg-sky-100 dark:bg-sky-500/20' },
+          { label: 'Badges Unlocked', value: `${unlockedBadges.length}/${BADGES.length}`, icon: Award, color: 'text-emerald-600 dark:text-emerald-300', bg: 'bg-emerald-100 dark:bg-emerald-500/20' },
         ].map((stat) => (
           <Card key={stat.label} className="p-4 flex items-center gap-3.5 hover:-translate-y-0.5 hover:shadow-soft">
             <div className={cn('flex h-12 w-12 items-center justify-center rounded-2xl shrink-0', stat.bg)}>
@@ -121,7 +127,7 @@ export function DashboardPage() {
             </div>
             <div>
               <p className="text-xs font-semibold text-muted-foreground">{stat.label}</p>
-              <p className="font-display text-xl sm:text-2xl font-extrabold text-brand-900">
+              <p className="font-display text-xl sm:text-2xl font-extrabold text-brand-900 dark:text-brand-50">
                 {stat.value}
               </p>
             </div>
@@ -134,7 +140,7 @@ export function DashboardPage() {
         {/* Left Column */}
         <div className="space-y-6">
           {/* Continue Learning Hero */}
-          <Card className="overflow-hidden border-brand-200">
+          <Card className="overflow-hidden border-brand-200 dark:border-brand-500/25">
             <div className={cn('bg-gradient-to-r p-6 text-white', continueCourse.gradient)}>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <Badge variant="glass">Continue Learning</Badge>
@@ -182,7 +188,7 @@ export function DashboardPage() {
           <Card className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="font-display text-lg font-extrabold text-brand-900">
+                <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50">
                   Weekly XP Activity
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -194,13 +200,15 @@ export function DashboardPage() {
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={WEEKLY_XP_DATA} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                  <XAxis dataKey="day" axisLine={false} tickLine={false} fontSize={12} />
-                  <YAxis axisLine={false} tickLine={false} fontSize={12} />
+                  <XAxis dataKey="day" axisLine={false} tickLine={false} fontSize={12} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                  <YAxis axisLine={false} tickLine={false} fontSize={12} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
                   <Tooltip
-                    cursor={{ fill: '#F5F0FF' }}
+                    cursor={{ fill: 'rgba(139, 92, 246, 0.14)' }}
                     contentStyle={{
+                      backgroundColor: 'hsl(var(--card))',
+                      color: 'hsl(var(--card-foreground))',
                       borderRadius: '14px',
-                      border: '1px solid #DAC4FF',
+                      border: '1px solid hsl(var(--border))',
                       fontSize: '12px',
                       fontWeight: 600,
                     }}
@@ -220,27 +228,27 @@ export function DashboardPage() {
           {/* Quick Play Arcade Strip */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-display text-lg font-extrabold text-brand-900 flex items-center gap-2">
-                <Gamepad2 className="h-5 w-5 text-brand-600" /> Quick Play Arcade
+              <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
+                <Gamepad2 className="h-5 w-5 text-brand-600 dark:text-brand-300" /> Quick Play Arcade
               </h3>
-              <Link to="/games" className="text-xs font-bold text-brand-600 hover:underline">
+              <Link to="/games" className="text-xs font-bold text-brand-600 dark:text-brand-300 hover:underline">
                 See all →
               </Link>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {GAMES.map((g) => (
                 <Link key={g.id} to={`/games/${g.id}`}>
-                  <Card className="group p-4 hover:-translate-y-1 hover:border-brand-300 hover:shadow-soft h-full">
+                  <Card className="group p-4 hover:-translate-y-1 hover:border-brand-300 dark:hover:border-brand-400/50 hover:shadow-soft h-full">
                     <div className={cn('mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br text-2xl text-white', g.gradient)}>
                       {g.badgeIcon}
                     </div>
-                    <h4 className="font-display text-sm font-bold text-brand-900 leading-tight">
+                    <h4 className="font-display text-sm font-bold text-brand-900 dark:text-brand-50 leading-tight">
                       {g.title}
                     </h4>
-                    <p className="mt-1 text-[11px] font-semibold text-amber-600">
+                    <p className="mt-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
                       Best: {gameHighScores[g.id] || 0} pts
                     </p>
-                    <div className="mt-3 flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:translate-x-0.5 transition-transform">
+                    <div className="mt-3 flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-300 group-hover:translate-x-0.5 transition-transform">
                       <Play className="h-3 w-3 fill-current" /> Play now
                     </div>
                   </Card>
@@ -255,7 +263,7 @@ export function DashboardPage() {
           {/* Daily Quests */}
           <Card className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg font-extrabold text-brand-900 flex items-center gap-2">
+              <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
                 <Target className="h-5 w-5 text-amber-500" /> Daily Quests
               </h3>
               <Badge variant="gold">Resets daily</Badge>
@@ -272,19 +280,19 @@ export function DashboardPage() {
                     className={cn(
                       'rounded-2xl border p-3.5 transition-all',
                       claimed
-                        ? 'border-emerald-200 bg-emerald-50/60'
+                        ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-500/30 dark:bg-emerald-500/10'
                         : ready
-                          ? 'border-amber-300 bg-amber-50/60'
-                          : 'border-brand-100 bg-brand-50/30'
+                          ? 'border-amber-300 bg-amber-50/60 dark:border-amber-500/35 dark:bg-amber-500/10'
+                          : 'border-brand-100 bg-brand-50/30 dark:border-brand-500/20 dark:bg-[#20173D]/60'
                     )}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5">
                         <span className="text-2xl leading-none">{q.icon}</span>
                         <div>
-                          <p className="text-sm font-bold text-brand-900">{q.title}</p>
+                          <p className="text-sm font-bold text-brand-900 dark:text-brand-50">{q.title}</p>
                           <p className="text-[11px] text-muted-foreground">{q.description}</p>
-                          <p className="mt-1 text-[11px] font-bold text-brand-600">
+                          <p className="mt-1 text-[11px] font-bold text-brand-600 dark:text-brand-300">
                             +{q.rewardXp} XP • +{q.rewardCoins} Coins
                           </p>
                         </div>
@@ -317,10 +325,10 @@ export function DashboardPage() {
           {/* Recent Badges */}
           <Card className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg font-extrabold text-brand-900 flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-brand-600" /> Recent Badges
+              <h3 className="font-display text-lg font-extrabold text-brand-900 dark:text-brand-50 flex items-center gap-2">
+                <Trophy className="h-5 w-5 text-brand-600 dark:text-brand-300" /> Recent Badges
               </h3>
-              <Link to="/rewards" className="text-xs font-bold text-brand-600 hover:underline">
+              <Link to="/rewards" className="text-xs font-bold text-brand-600 dark:text-brand-300 hover:underline">
                 View all →
               </Link>
             </div>

@@ -61,7 +61,7 @@ export function GameArcadePage() {
           return (
             <Card
               key={game.id}
-              className="group flex flex-col overflow-hidden border-brand-200 hover:-translate-y-1.5 hover:shadow-2xl"
+              className="group flex flex-col overflow-hidden border-brand-200 dark:border-brand-500/25 hover:-translate-y-1.5 hover:shadow-2xl"
             >
               <div className={cn('relative bg-gradient-to-br p-6 text-white', game.gradient)}>
                 <div className="flex items-center justify-between mb-6">
@@ -90,19 +90,19 @@ export function GameArcadePage() {
               <div className="flex flex-1 flex-col p-5 space-y-4">
                 <p className="text-sm text-muted-foreground leading-relaxed">{game.description}</p>
 
-                <div className="rounded-xl bg-brand-50/70 p-3 space-y-1">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">
+                <div className="rounded-xl bg-brand-50/70 p-3 space-y-1 dark:bg-[#20173D]">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-300">
                     Controls
                   </p>
                   {game.controls.map((ctrl) => (
-                    <p key={ctrl} className="text-xs font-medium text-slate-700">
+                    <p key={ctrl} className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       • {ctrl}
                     </p>
                   ))}
                 </div>
 
                 <div className="mt-auto flex items-center justify-between pt-2">
-                  <div className="flex items-center gap-1.5 text-sm font-extrabold text-amber-600">
+                  <div className="flex items-center gap-1.5 text-sm font-extrabold text-amber-600 dark:text-amber-400">
                     <Trophy className="h-4 w-4" /> Best: {best}
                   </div>
                   <Link to={`/games/${game.id}`}>
@@ -119,7 +119,7 @@ export function GameArcadePage() {
 
       {/* Coming Soon Roadmap */}
       <div className="space-y-4">
-        <h2 className="font-display text-xl font-extrabold text-brand-900">
+        <h2 className="font-display text-xl font-extrabold text-brand-900 dark:text-brand-50">
           Coming Soon to the Arcade
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
