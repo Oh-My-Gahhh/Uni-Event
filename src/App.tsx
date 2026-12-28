@@ -1,7 +1,6 @@
 import { HashRouter, Route, Routes, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { LandingPage } from '@/pages/LandingPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { LearnHubPage } from '@/pages/LearnHubPage';
 import { LessonPlayerPage } from '@/pages/LessonPlayerPage';
@@ -28,7 +27,9 @@ export function App() {
       <HashRouter>
         <Routes>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/login" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/signup" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/learn" element={<LearnHubPage />} />
             <Route path="/learn/:courseId" element={<LessonPlayerPage />} />
@@ -39,7 +40,7 @@ export function App() {
             <Route path="/community" element={<CommunityPage />} />
             <Route path="/rewards" element={<RewardsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
         </Routes>
       </HashRouter>

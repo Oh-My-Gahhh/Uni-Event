@@ -1,8 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Brain, Check, Eye, EyeOff, Flame, Gamepad2, Lock, Mail, Trophy, User, X } from 'lucide-react';
-import { createAuthClient } from 'better-auth/react';
+import { auth } from './lib/auth';
 
-const auth = createAuthClient();
 const gold = 'bg-gradient-to-r from-amber-200 to-amber-400 text-slate-900 font-semibold rounded-full px-6 py-3 hover:shadow-lg hover:shadow-amber-300/30';
 
 function Strength({ value }: { value: string }) {
@@ -25,7 +24,7 @@ function Strength({ value }: { value: string }) {
   );
 }
 
-function AuthForm({ signup }: { signup: boolean }) {
+function AuthForm({ signup, onSignedIn }: { signup: boolean; onSignedIn?: () => Promise<void> }) {
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -37,13 +36,23 @@ function AuthForm({ signup }: { signup: boolean }) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     if (signup && f.confirm !== password) return setError('Passwords do not match');
+    setError('');
     setBusy(true);
-    const res = signup
-      ? await auth.signUp.email({ name: f.name, email: f.email, password })
-      : await auth.signIn.email({ email: f.email, password });
-    setBusy(false);
-    if (res.error) setError(res.error.message ?? 'Something went wrong');
-    else location.hash = '/dashboard';
+    try {
+      const res = signup
+        ? await auth.signUp.email({ name: f.name, email: f.email, password })
+        : await auth.signIn.email({ email: f.email, password });
+      if (res.error) {
+        setError(res.error.message ?? 'Something went wrong');
+        return;
+      }
+      if (onSignedIn) await onSignedIn();
+      else location.hash = '#/dashboard';
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -64,7 +73,7 @@ function AuthForm({ signup }: { signup: boolean }) {
   );
 }
 
-export function Public() {
+export function Public({ onSignedIn }: { onSignedIn?: () => Promise<void> } = {}) {
   const [path, setPath] = useState(location.hash);
   useEffect(() => {
     const update = () => setPath(location.hash);
@@ -84,7 +93,7 @@ export function Public() {
             <a href="#/signup" className="rounded-full border border-amber-300/60 px-4 py-2 text-amber-200">Join free</a>
           </nav>
         </header>
-        {path === '#/login' || path === '#/signup' ? <AuthForm key={path} signup={path === '#/signup'} /> : (
+        {path === '#/login' || path === '#/signup' ? <AuthForm key={path} signup={path === '#/signup'} onSignedIn={onSignedIn} /> : (
           <main className="py-16 text-center">
             <p className="text-sm uppercase tracking-[.3em] text-amber-300">Play · Learn · Rank</p>
             <h1 className="my-6 font-serif text-5xl leading-tight sm:text-7xl">Knowledge, made<br /><em className="text-amber-200">delightfully</em> playful.</h1>

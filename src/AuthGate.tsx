@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
-import { createAuthClient } from 'better-auth/react';
 import { LogOut } from 'lucide-react';
 import { App } from './App';
 import { Public } from './Public';
 import { LEADERBOARD_DATA } from './data/mockData';
 import { FocusTimer } from './components/shared/FocusTimer';
+import { auth } from './lib/auth';
 import { useAppStore } from './store/useAppStore';
-
-const auth = createAuthClient();
 
 // Loads this account's progress into the store, then saves every change
 function Synced({ userId, name }: { userId: string; name: string }) {
@@ -75,8 +73,14 @@ function Synced({ userId, name }: { userId: string; name: string }) {
 }
 
 export function AuthGate() {
-  const { data, isPending } = auth.useSession();
+  const { data, isPending, refetch } = auth.useSession();
+
+  async function handleSignedIn() {
+    await refetch();
+    location.hash = '#/dashboard';
+  }
+
   if (isPending) return <p className="p-6">Loading…</p>;
   if (data) return <Synced key={data.user.id} userId={data.user.id} name={data.user.name} />;
-  return <Public />;
+  return <Public onSignedIn={handleSignedIn} />;
 }
