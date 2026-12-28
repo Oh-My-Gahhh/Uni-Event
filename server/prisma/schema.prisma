@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum GameType {
+  QUIZ
+  MEMORY
+  PUZZLE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+// ---------- Login (tables used by Better Auth) ----------
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  role          Role     @default(STUDENT)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+  attempts Attempt[]
+  xpEvents XpEvent[]
+  badges   UserBadge[]
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+// ---------- Games and questions ----------
+
+model Game {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?
+  type        GameType   @default(QUIZ)
+  difficulty  Difficulty @default(EASY)
+  published   Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+
+  questions Question[]
+  attempts  Attempt[]
+}
+
+model Question {
+  id       Int    @id @default(autoincrement())
+  gameId   Int
+  game     Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  text     String
+  position Int
+  points   Int    @default(10)
+
+  options Option[]
+  answers Answer[]
+
+  @@unique([gameId, position])
+}
+
+model Option {
+  id         Int      @id @default(autoincrement())
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  text       String
+  isCorrect  Boolean  @default(false) // never send this to the browser before answering
+
+  answers Answer[]
+
+  @@unique([id, questionId])
+  @@index([questionId])
+}
+
+// ---------- Play history, XP and badges ----------
+
+model Attempt {
+  id          Int       @id @default(autoincrement())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId      Int
+  game        Game      @relation(fields: [gameId], references: [id])
+  score       Int       @default(0)
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  answers Answer[]
+  xpEvent XpEvent?
+
+  @@index([userId])
+  @@index([gameId])
+}
+
+model Answer {
+  attemptId  Int
+  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id])
+  optionId   Int
+  option     Option   @relation(fields: [optionId, questionId], references: [id, questionId])
+  answeredAt DateTime @default(now())
+
+  @@id([attemptId, questionId]) // one answer per question per attempt
+}
+
+model XpEvent {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attemptId Int?     @unique // an attempt can only award XP once
+  attempt   Attempt? @relation(fields: [attemptId], references: [id])
+  amount    Int
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Badge {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  description String
+
+  users UserBadge[]
+}
+
+model UserBadge {
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId  Int
+  badge    Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  earnedAt DateTime @default(now())
+
+  @@id([userId, badgeId])
+}
