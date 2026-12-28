@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Medal, Search, XCircle } from 'lucide-react';
+import { DailyChallenge } from './DailyChallenge';
 import { TOPICS } from '@/data/topics';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -76,12 +77,13 @@ export function PracticePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4">
       <h1 className="text-3xl font-bold">Practice topics</h1>
+      <DailyChallenge />
       <label className="flex items-center gap-2 rounded-xl bg-white p-3 text-slate-900 shadow">
         <Search size={18} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search topics" className="w-full outline-none" />
       </label>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TOPICS.filter((t) => t.title.toLowerCase().includes(search.toLowerCase())).map((t) => (
-          <button key={t.id} onClick={() => setTopic(t)} className={`${t.color} rounded-2xl p-5 text-left text-white shadow transition hover:-translate-y-1`}>
+          <button key={t.id} onClick={() => setTopic(t)} className={`${t.color} rounded-2xl p-5 text-left text-white shadow transition hover:-translate-y-2 hover:shadow-2xl hover:brightness-110`}>
             <t.icon size={32} />
             <p className="mt-3 font-bold">{t.title}</p>
             <p className="text-sm opacity-80">Best: {best[`practice-${t.id}`] ?? 0}/{t.q.length}</p>
