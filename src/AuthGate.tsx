@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { createAuthClient } from 'better-auth/react';
+import { Gamepad2, GraduationCap, Lock, Mail, Trophy, User } from 'lucide-react';
 import { App } from './App';
 import { useAppStore } from './store/useAppStore';
 
 const auth = createAuthClient();
-const field = 'rounded-lg border border-slate-300 p-3 text-slate-900';
+const field = 'flex items-center gap-3 rounded-xl border border-slate-200 p-3 text-slate-400 focus-within:border-indigo-500';
+const input = 'w-full bg-transparent text-slate-900 outline-none';
 
 // Loads this account's progress into the store, then saves every change
 function Synced({ userId, name }: { userId: string; name: string }) {
@@ -76,14 +78,24 @@ export function AuthGate() {
   if (isPending) return <p className="p-6">Loading…</p>;
   if (data) return <Synced key={data.user.id} userId={data.user.id} name={data.user.name} />;
   return (
-    <form onSubmit={submit} className="mx-auto mt-20 flex max-w-sm flex-col gap-3 p-4">
-      <h1 className="text-3xl font-bold">QuestLearn</h1>
-      {isNew && <input name="name" placeholder="Name" required className={field} />}
-      <input name="email" type="email" placeholder="Email" required className={field} />
-      <input name="password" type="password" placeholder="Password (8+ characters)" minLength={8} required className={field} />
-      <p className="text-red-500">{error}</p>
-      <button className="rounded-lg bg-indigo-600 p-3 text-white">{isNew ? 'Sign up' : 'Sign in'}</button>
-      <button type="button" onClick={() => setNew(!isNew)} className="underline">{isNew ? 'I have an account' : 'Create an account'}</button>
-    </form>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-700 via-violet-700 to-fuchsia-600 p-4">
+      <div className="grid w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+        <aside className="hidden flex-col justify-center gap-6 bg-slate-900 p-8 text-white md:flex">
+          <h2 className="text-2xl font-bold">Learn. Play. Level up.</h2>
+          <p className="flex gap-3"><GraduationCap /> Topic quizzes with explanations</p>
+          <p className="flex gap-3"><Gamepad2 /> Educational games</p>
+          <p className="flex gap-3"><Trophy /> XP, badges and leaderboard</p>
+        </aside>
+        <form onSubmit={submit} className="flex flex-col gap-4 p-8">
+          <h1 className="text-2xl font-bold text-slate-900">{isNew ? 'Create your account' : 'Welcome back'}</h1>
+          {isNew && <label className={field}><User size={18} /><input name="name" placeholder="Name" required className={input} /></label>}
+          <label className={field}><Mail size={18} /><input name="email" type="email" placeholder="Email" required className={input} /></label>
+          <label className={field}><Lock size={18} /><input name="password" type="password" placeholder="Password (8+ characters)" minLength={8} required className={input} /></label>
+          {error && <p className="text-sm text-rose-600">{error}</p>}
+          <button className="rounded-xl bg-indigo-600 p-3 font-semibold text-white hover:bg-indigo-700">{isNew ? 'Sign up' : 'Sign in'}</button>
+          <button type="button" onClick={() => { setNew(!isNew); setError(''); }} className="text-sm text-indigo-700">{isNew ? 'I have an account' : 'Create an account'}</button>
+        </form>
+      </div>
+    </div>
   );
 }

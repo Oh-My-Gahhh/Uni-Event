@@ -40,5 +40,12 @@ app.put('/api/progress', async (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/api/leaderboard', async (req, res) => {
+  if (!(await userId(req, res))) return;
+  const rows = await prisma.progress.findMany({ select: { data: true, user: { select: { name: true } } } });
+  const list = rows.map((r) => ({ name: r.user.name, xp: Number((r.data as { profile?: { xp?: number } }).profile?.xp) || 0 }));
+  res.json(list.sort((a, b) => b.xp - a.xp).slice(0, 10));
+});
+
 app.use(express.static(path.join(import.meta.dirname, '../../dist')));
 app.listen(Number(process.env.PORT ?? 3000), () => console.log('Server running'));

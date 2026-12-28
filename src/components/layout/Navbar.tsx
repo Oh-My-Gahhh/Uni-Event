@@ -12,6 +12,7 @@ import {
   Sparkles,
   Trophy,
   Users,
+  Brain,
 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { cn, formatRelativeTime, getLevelFromXp } from '@/lib/utils';
@@ -21,6 +22,7 @@ import { Button } from '@/components/ui/button';
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/learn', label: 'Learn', icon: BookOpen },
+  { to: '/practice', label: 'Practice', icon: Brain },
   { to: '/games', label: 'Arcade', icon: Gamepad2 },
   { to: '/compete', label: 'Compete', icon: Trophy },
   { to: '/community', label: 'Community', icon: Users },
@@ -204,6 +206,7 @@ export function Navbar() {
             { to: '/', label: 'Home', icon: Compass },
             { to: '/dashboard', label: 'Dash', icon: LayoutDashboard },
             { to: '/learn', label: 'Learn', icon: BookOpen },
+            { to: '/practice', label: 'Practice', icon: Brain },
             { to: '/games', label: 'Play', icon: Gamepad2 },
             { to: '/compete', label: 'Rank', icon: Trophy },
             { to: '/community', label: 'Squad', icon: Users },

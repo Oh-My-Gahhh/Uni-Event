@@ -11,6 +11,7 @@ import { CompetePage } from '@/pages/CompetePage';
 import { CommunityPage } from '@/pages/CommunityPage';
 import { RewardsPage } from '@/pages/RewardsPage';
 import { ProfilePage } from '@/pages/ProfilePage';
+import { PracticePage } from '@/pages/PracticePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,6 +32,7 @@ export function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/learn" element={<LearnHubPage />} />
             <Route path="/learn/:courseId" element={<LessonPlayerPage />} />
+            <Route path="/practice" element={<PracticePage />} />
             <Route path="/games" element={<GameArcadePage />} />
             <Route path="/games/:gameId" element={<GamePlayPage />} />
             <Route path="/compete" element={<CompetePage />} />
